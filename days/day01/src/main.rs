@@ -32,6 +32,22 @@ impl Data {
             .map(|(k, _)| k)
             .product()
     }
+
+    fn bottom_3(&self) -> u32 {
+        let mut entries: Vec<(u32, u32)> = self.data
+            .iter()
+            .map(|(&k, &v)| (k, v))
+            .collect();
+
+        entries.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+
+        entries
+            .into_iter()
+            .rev()
+            .take(3)
+            .map(|(k, _)| k)
+            .product()
+    }
 }
 
 impl FromStr for Data {
@@ -54,6 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let data: Data = input.parse()?;
 
     println!("{}", data.top_3());
+    println!("{}", data.bottom_3());
 
     Ok(())
 }
